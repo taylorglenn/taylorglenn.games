@@ -1,0 +1,8 @@
+{
+  "name": "scouts-rainbow-bridge",
+  "private": true,
+  "description": "Dev dependencies for testing the built page; the page itself loads three.js from a CDN.",
+  "devDependencies": {
+    "three": "0.128.0"
+  }
+}
