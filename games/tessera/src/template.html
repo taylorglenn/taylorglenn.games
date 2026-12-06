@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scout’s Rainbow Bridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+{{STYLE}}</style>
+</head>
+<body class="is-intro">
+<div id="stage"></div>
+
+<div class="hud" id="hud">
+  <section class="location" aria-live="polite">
+    <p class="location-name" id="region-name">Middlemead</p>
+    <p class="location-meta"><span id="region-elevation">Elevation 0 m</span><span id="time-name">Afternoon</span></p>
+  </section>
+
+  <div class="compass" aria-hidden="true">
+    <div class="compass-track" id="compass-track"></div>
+    <span class="compass-pointer"></span>
+  </div>
+
+  <figure class="minimap">
+    <canvas id="minimap" width="336" height="336" aria-label="Minimap, north is up"></canvas>
+    <figcaption class="minimap-north" aria-hidden="true">N</figcaption>
+  </figure>
+
+  <p class="autorun-tag" id="autorun-tag" hidden>Auto-run</p>
+
+  <div class="discovery" id="discovery" role="status">
+    <p class="discovery-kicker" id="discovery-kicker"></p>
+    <p class="discovery-name" id="discovery-name"></p>
+    <p class="discovery-blurb" id="discovery-blurb"></p>
+  </div>
+
+  <aside class="keys" aria-label="Controls">
+    <p><span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> Walk</p>
+    <p><kbd>Shift</kbd> Run</p>
+    <p><kbd>R</kbd> Auto-run (while walking)</p>
+    <p><kbd>Space</kbd> Jump</p>
+    <p><span class="key-group"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></span> Look around</p>
+    <p><span class="key-group"><kbd>+</kbd><kbd>−</kbd></span> Zoom</p>
+    <p><kbd>H</kbd> Hide the interface</p>
+  </aside>
+
+  <div class="atlas-bar">
+    <p class="atlas-progress"><span id="atlas-regions"></span><span id="atlas-landmarks"></span></p>
+    <div class="atlas-actions">
+      <button type="button" id="cycle-time">Time of day <kbd>T</kbd></button>
+      <button type="button" id="open-map">Map <kbd>M</kbd></button>
+    </div>
+  </div>
+</div>
+
+<div class="touch" id="touch" hidden>
+  <div class="stick" id="stick"><div class="stick-knob" id="stick-knob"></div></div>
+  <div class="touch-buttons">
+    <button type="button" id="touch-run" aria-pressed="false">Run</button>
+    <button type="button" id="touch-jump">Jump</button>
+  </div>
+</div>
+
+<div class="map-overlay" id="map-overlay" hidden>
+  <div class="map-sheet" role="dialog" aria-modal="true" aria-labelledby="map-title">
+    <div class="map-frame">
+      <canvas id="atlas-map" width="1024" height="1024" aria-label="Map of the island. Click a spot to travel there."></canvas>
+    </div>
+    <div class="map-side">
+      <header class="map-header">
+        <h2 id="map-title">The atlas</h2>
+        <button type="button" class="map-close" id="close-map">Close map</button>
+      </header>
+      <p class="map-hint">Click anywhere on the island to travel there, or pick a landmark.</p>
+      <ol class="map-legend" id="map-legend"></ol>
+    </div>
+  </div>
+</div>
+
+<div class="intro" id="intro">
+  <div class="intro-inner">
+    <h1 class="intro-title">Scout’s Rainbow Bridge</h1>
+    <p class="intro-lede">A small island of nine climates. Walk it end to end, from the snow on Frostspire to the lava of Cinder Reach, and find what each corner is hiding. Somewhere out there, Scout is waiting.</p>
+    <div class="intro-actions">
+      <button type="button" class="intro-start" id="start" disabled>Start exploring</button>
+      <p class="intro-status" id="intro-status" role="status">Getting ready…</p>
+    </div>
+    <dl class="intro-controls">
+      <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk</dd></div>
+      <div><dt><kbd>Shift</kbd></dt><dd>Run</dd></div>
+      <div><dt><kbd>Space</kbd></dt><dd>Jump</dd></div>
+      <div><dt><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Look around</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Map and fast travel</dd></div>
+      <div><dt><kbd>T</kbd></dt><dd>Change the time of day</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="veil" id="veil" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(() => {
+'use strict';
+
+{{SCRIPT}}
+})();
+</script>
+</body>
+</html>
