@@ -370,7 +370,8 @@ body.hud-hidden .hud { opacity: 0; }
 
 .atlas-actions { display: flex; gap: 8px; }
 
-.atlas-actions button {
+.atlas-actions button,
+.atlas-actions a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -384,7 +385,18 @@ body.hud-hidden .hud { opacity: 0; }
   cursor: pointer;
 }
 
-.atlas-actions button:hover { border-color: var(--brass); }
+.atlas-actions button:hover,
+.atlas-actions a:hover { border-color: var(--brass); }
+
+.atlas-actions a { color: var(--panel-text); text-decoration: none; }
+
+.intro-home {
+  color: inherit;
+  font-size: 15px;
+  text-underline-offset: 3px;
+}
+
+[data-home-link][hidden] { display: none; }
 
 body.is-touch .keys,
 body.is-touch .atlas-actions kbd { display: none; }

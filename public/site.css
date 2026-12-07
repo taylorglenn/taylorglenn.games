@@ -1,0 +1,93 @@
+/* Site-wide look: shared colours, type, the header and the footer. Page-specific styles live in each page. */
+:root {
+  color-scheme: light dark;
+  --paper: #f5f1e6;
+  --paper-raised: #fffdf7;
+  --ink: #1d2733;
+  --ink-muted: #586473;
+  --line: #ded6c3;
+  --brass: #b8892c;
+  --brass-bright: #d9a83f;
+  --sky: #bfe0f2;
+  --sky-deep: #4f8fc4;
+  --shadow: rgba(29, 39, 51, 0.12);
+  --font-display: "IM Fell English", Georgia, serif;
+  --font-body: "Alegreya Sans", "Gill Sans", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141c26;
+    --paper-raised: #1c2633;
+    --ink: #eef1e8;
+    --ink-muted: #a9b3be;
+    --line: #2e3a49;
+    --sky: #1f3a55;
+    --sky-deep: #6fb0e3;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.6 var(--font-body);
+}
+
+a { color: inherit; text-underline-offset: 3px; }
+
+.site-header,
+.site-footer,
+main {
+  width: min(1100px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-block: 24px;
+}
+
+.wordmark {
+  font: 26px/1 var(--font-display);
+  text-decoration: none;
+}
+
+.site-nav { display: flex; gap: 22px; }
+
+.site-nav a {
+  text-decoration: none;
+  font-weight: 500;
+  padding-block: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { border-color: var(--brass); }
+
+h1, h2 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; }
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 3px;
+  background: var(--brass);
+  color: var(--paper-raised);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover { background: var(--brass-bright); }
+
+.site-footer {
+  padding-block: 48px 32px;
+  color: var(--ink-muted);
+  font-size: 15px;
+}

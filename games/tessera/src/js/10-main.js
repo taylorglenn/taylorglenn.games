@@ -143,6 +143,9 @@ async function boot() {
   };
   const input = createInput({ canvas: renderer.domElement, rig, isPlaying: () => mode === 'playing', actions, touch });
   // Drop focus after a click so a later Space press jumps instead of re-pressing the button.
+  // Links back to the games list only work on taylorglenn.games, so they only show when the game is served from there.
+  const servedFromSite = location.pathname.startsWith('/games/');
+  for (const link of document.querySelectorAll('[data-home-link]')) link.hidden = !servedFromSite;
   const releaseFocus = (handler) => (event) => {
     event.currentTarget.blur();
     handler();

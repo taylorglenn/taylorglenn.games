@@ -7,13 +7,16 @@ and a rainbow bridge rises to the Cloud Meadow.
 
 - `src/template.html`, `src/style.css`: the page shell and its styles.
 - `src/js/*.js`: one module per part of the world, concatenated in name order (`00-config` first, `10-main` last).
-- `dist/index.html`: the built single-file page. Open it in a browser, or publish it as is.
+- `dist/index.html`: the built single-file page (not committed). Open it in a browser, or publish it as is.
 
 ## Building
 
 ```sh
-python3 build.py        # writes dist/index.html
+node build.js           # writes dist/index.html
 ```
+
+On taylorglenn.games it's built on every deploy (`npm run build` at the repo root builds every game) and served at
+`/games/tessera/`. `game.json` and `art/` are its entry on the games page.
 
 `scripts/split_page.py` goes the other way: it splits a published single-file page back into `src/`.
 
