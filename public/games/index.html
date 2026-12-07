@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games · taylorglenn.games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .games-intro h1 { margin: 24px 0 8px; font-size: clamp(36px, 5vw, 52px); }
+    .games-intro p { margin: 0 0 32px; color: var(--ink-muted); }
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 28px;
+    }
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--paper-raised);
+      box-shadow: 0 10px 28px var(--shadow);
+    }
+    .game-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .game-card div { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 18px 20px 22px; }
+    .game-card h2 { margin: 0; font-size: 28px; }
+    .game-card p { margin: 0; color: var(--ink-muted); }
+    .game-card .controls { font-size: 15px; }
+    .game-card .button { align-self: flex-start; margin-top: auto; }
+    .games-status { color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="/">taylorglenn.games</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">About</a>
+      <a href="/games/" aria-current="page">Games</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="games-intro">
+      <h1>Games</h1>
+      <p>Pick one to play. They all run right here in your browser.</p>
+    </section>
+    <section class="game-grid" id="game-grid" aria-live="polite">
+      <p class="games-status">Loading the games…</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">Made by Taylor Glenn.</footer>
+
+  <template id="game-card">
+    <article class="game-card">
+      <a data-link tabindex="-1"><img data-thumbnail alt=""></a>
+      <div>
+        <h2 data-title></h2>
+        <p data-blurb></p>
+        <p class="controls" data-controls></p>
+        <a class="button" data-play>Play</a>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    {
+      const grid = document.getElementById('game-grid');
+      const template = document.getElementById('game-card');
+
+      function renderGame(game) {
+        const card = template.content.cloneNode(true);
+        card.querySelector('[data-link]').href = game.url;
+        card.querySelector('[data-play]').href = game.url;
+        card.querySelector('[data-play]').setAttribute('aria-label', `Play ${game.title}`);
+        card.querySelector('[data-thumbnail]').src = game.thumbnail;
+        card.querySelector('[data-title]').textContent = game.title;
+        card.querySelector('[data-blurb]').textContent = game.blurb;
+        card.querySelector('[data-controls]').textContent = game.controls ?? '';
+        return card;
+      }
+
+      fetch('/games/catalog.json')
+        .then((response) => response.json())
+        .then((games) => {
+          grid.replaceChildren(...games.map(renderGame));
+          if (games.length === 0) grid.innerHTML = '<p class="games-status">No games yet. Check back soon.</p>';
+        })
+        .catch(() => {
+          grid.innerHTML = '<p class="games-status">The games list didn’t load. Refreshing the page usually fixes it.</p>';
+        });
+    }
+  </script>
+</body>
+</html>
